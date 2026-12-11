@@ -3,10 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LuMapPin, LuClock, LuGraduationCap, LuGlobe, LuArrowLeft } from "react-icons/lu";
 import { PageShell } from "../../components/PageShell";
-import { OPENINGS, getOpening } from "../../data/openings";
+import { JobApplyForm } from "../../components/JobApplyForm";
+import { getJob } from "../../lib/careers";
 
+// Jobs come from the dashboard: pages are built on first visit, then re-checked
+// against the API at most once a minute (so a closed job drops off within it).
+export const revalidate = 60;
 export function generateStaticParams() {
-  return OPENINGS.map((o) => ({ slug: o.slug }));
+  return [];
 }
 
 export async function generateMetadata({
@@ -15,11 +19,11 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const job = getOpening(slug);
+  const job = await getJob(slug);
   if (!job) return { title: "Careers - Accountables" };
   return {
     title: `${job.title} - Careers at Accountables`,
-    description: job.summary,
+    description: job.summary || undefined,
   };
 }
 
@@ -29,15 +33,15 @@ export default async function JobDetail({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const job = getOpening(slug);
+  const job = await getJob(slug);
   if (!job) return notFound();
 
   const meta = [
     { Icon: LuMapPin, label: job.location },
-    { Icon: LuClock, label: job.type },
+    { Icon: LuClock, label: job.employment_type },
     { Icon: LuGraduationCap, label: job.qualification },
     { Icon: LuGlobe, label: job.exposure },
-  ];
+  ].filter((m) => m.label);
 
   return (
     <PageShell>
@@ -63,7 +67,7 @@ export default async function JobDetail({
             ))}
           </div>
           <div className="mt-7">
-            <a href={job.applyUrl || undefined} target="_blank" rel="noopener noreferrer" className="btn-primary !h-11 inline-flex items-center">Apply Now →</a>
+            <a href="#apply" className="btn-primary !h-11 inline-flex items-center">Apply Now →</a>
           </div>
         </div>
       </section>
@@ -73,19 +77,19 @@ export default async function JobDetail({
         <div className="mx-auto max-w-4xl px-6 md:px-10">
 
           {/* Intro */}
-          <div className="mb-14">
+          {job.intro.length > 0 && <div className="mb-14">
             {job.intro.map((p, i) => (
               <p key={i} className={`text-[var(--text-secondary)] leading-[1.8] ${i === 0 ? "text-[18px] md:text-[20px] font-medium text-[var(--text-primary)] mb-4" : "text-[15px] md:text-[16px] mb-4"}`}>
                 {p}
               </p>
             ))}
-          </div>
+          </div>}
 
           {/* What you'll be working on */}
-          <div className="mb-14">
+          {job.working_on.length > 0 && <div className="mb-14">
             <h2 className="display text-[24px] md:text-[28px] font-semibold text-[var(--text-primary)] mb-6">What You&apos;ll Be Working On</h2>
             <div className="grid md:grid-cols-2 gap-4">
-              {job.workingOn.map((sec) => (
+              {job.working_on.map((sec) => (
                 <div key={sec.heading} className="card p-6">
                   <p className="text-[11px] tracking-[0.14em] uppercase font-bold text-[var(--brand-navy)] mb-4">{sec.heading}</p>
                   <ul className="flex flex-col gap-2.5">
@@ -101,13 +105,13 @@ export default async function JobDetail({
                 </div>
               ))}
             </div>
-          </div>
+          </div>}
 
           {/* What we're looking for */}
-          <div className="mb-14">
+          {job.looking_for.length > 0 && <div className="mb-14">
             <h2 className="display text-[24px] md:text-[28px] font-semibold text-[var(--text-primary)] mb-6">What We&apos;re Looking For</h2>
             <div className="grid md:grid-cols-3 gap-4">
-              {job.lookingFor.map((sec) => (
+              {job.looking_for.map((sec) => (
                 <div key={sec.heading} className="rounded-2xl p-6 bg-blue-50/50 border border-blue-100">
                   <p className="text-[11px] tracking-[0.14em] uppercase font-bold text-[var(--brand-navy)] mb-4">{sec.heading}</p>
                   <ul className="flex flex-col gap-2.5">
@@ -123,13 +127,13 @@ export default async function JobDetail({
                 </div>
               ))}
             </div>
-          </div>
+          </div>}
 
           {/* You'll thrive here if you */}
-          <div className="mb-14">
+          {job.thrive_list.length > 0 && <div className="mb-14">
             <h2 className="display text-[24px] md:text-[28px] font-semibold text-[var(--text-primary)] mb-6">You&apos;ll Thrive Here If You</h2>
             <div className="flex flex-col gap-2.5">
-              {job.thriveList.map((b) => (
+              {job.thrive_list.map((b) => (
                 <div key={b} className="flex items-start gap-3 p-4 rounded-xl bg-[var(--surface-soft)] border border-[var(--border)]">
                   <span className="flex-shrink-0 h-5 w-5 rounded-full bg-[var(--brand-blue)] flex items-center justify-center text-white mt-px">
                     <svg width="9" height="9" viewBox="0 0 12 12" fill="none"><path d="M2 6l3 3 5-5" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
@@ -138,20 +142,20 @@ export default async function JobDetail({
                 </div>
               ))}
             </div>
-          </div>
+          </div>}
 
           {/* Why join */}
-          <div className="mb-16">
+          {job.why_join.length > 0 && <div className="mb-16">
             <h2 className="display text-[24px] md:text-[28px] font-semibold text-[var(--text-primary)] mb-6">Why Join Accountables</h2>
             <div className="grid md:grid-cols-2 gap-4">
-              {job.whyJoin.map((w) => (
+              {job.why_join.map((w) => (
                 <div key={w.title} className="card p-6">
                   <p className="text-[15px] font-semibold text-[var(--brand-blue)] mb-2">{w.title}</p>
                   <p className="text-[13.5px] leading-[1.7] text-[var(--text-secondary)]">{w.body}</p>
                 </div>
               ))}
             </div>
-          </div>
+          </div>}
 
           {/* Apply */}
           <div id="apply" className="card overflow-hidden scroll-mt-24">
@@ -163,9 +167,9 @@ export default async function JobDetail({
               <p className="text-[14px] leading-[1.75] text-[var(--text-secondary)] max-w-xl">
                 Interested in joining Accountables? Complete the application form and upload your latest CV. If your experience aligns with the role, a member of our team will contact you regarding the next steps.
               </p>
-              <a href={job.applyUrl || undefined} target="_blank" rel="noopener noreferrer" className="btn-primary !h-11 mt-7 inline-flex items-center">
-                Apply Now →
-              </a>
+              <div className="w-full max-w-xl mt-8">
+                <JobApplyForm job={job} />
+              </div>
             </div>
           </div>
 
