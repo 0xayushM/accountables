@@ -20,6 +20,27 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Careers (job openings)
+
+Openings on `/careers` are not in this repo. Staff post, edit and close them in
+the Accountables dashboard (Careers → Jobs), and this site reads the published
+ones from the Accountables API, re-checking at most once a minute. Candidates
+apply on the site; their application goes to the API through this site's server
+(`app/api/careers/[slug]/apply`), which emails it, with the resume, to the
+addresses set in the dashboard (Careers → Application emails) and lists it there.
+
+Set in the environment (e.g. `.env.local`):
+
+```bash
+# Production: https://product.accountables.io/api — locally the API is on :8000
+ACCOUNTABLES_API_URL=http://localhost:8000
+# Must match CAREERS_WEBSITE_KEY in the API's api.env (make one with: openssl rand -hex 32)
+CAREERS_WEBSITE_KEY=
+```
+
+Without `ACCOUNTABLES_API_URL` the page shows no openings; without a matching
+key, candidates see "Applications can't be sent right now".
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
