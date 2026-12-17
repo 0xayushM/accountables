@@ -10,8 +10,9 @@ import { careersApiUrl } from "../../../../lib/careers";
 // to the team's recipients with the resume attached.
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
-// The API takes resumes up to 5 MB; leave room for the other fields.
-const MAX_BODY_BYTES = 6 * 1024 * 1024;
+// Resumes are capped at 4 MB in the form (Vercel refuses a body over 4.5 MB
+// outright); leave room for the other fields.
+const MAX_BODY_BYTES = 4.4 * 1024 * 1024;
 const FIELDS = ["full_name", "email", "phone", "answers"] as const;
 const UNAVAILABLE = "Applications can't be sent right now. Please try again later.";
 
@@ -55,7 +56,7 @@ export async function POST(req: NextRequest, ctx: RouteContext<"/api/careers/[sl
   }
 
   if (Number(req.headers.get("content-length") || 0) > MAX_BODY_BYTES) {
-    return fail(413, "Your resume is too large. Please keep it under 5 MB.");
+    return fail(413, "Your resume is too large. Please keep it under 4 MB.");
   }
 
   let incoming: FormData;

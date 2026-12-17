@@ -29,7 +29,8 @@ apply on the site; their application goes to the API through this site's server
 (`app/api/careers/[slug]/apply`), which emails it, with the resume, to the
 addresses set in the dashboard (Careers → Application emails) and lists it there.
 
-Set in the environment (e.g. `.env.local`):
+Set in the environment (`.env.local` locally; in production, the Vercel
+project's Environment Variables, then redeploy):
 
 ```bash
 # Production: https://product.accountables.io/api — locally the API is on :8000
@@ -40,6 +41,9 @@ CAREERS_WEBSITE_KEY=
 
 Without `ACCOUNTABLES_API_URL` the page shows no openings; without a matching
 key, candidates see "Applications can't be sent right now".
+
+A resume can be at most 4 MB: Vercel refuses a request body over 4.5 MB before
+the apply route runs, so the form stops larger files first.
 
 ## Learn More
 

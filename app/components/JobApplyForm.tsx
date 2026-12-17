@@ -6,7 +6,9 @@ import type { Job, JobQuestion } from "../lib/careers";
 const INPUT =
   "h-10 px-3 border border-[var(--border)] rounded-xl text-[13.5px] text-[var(--text-primary)] bg-[var(--surface-soft)] outline-none focus:border-[var(--brand-blue)] transition-colors";
 const LABEL = "text-[12px] font-semibold text-[var(--text-primary)]";
-const MAX_RESUME_BYTES = 5 * 1024 * 1024;
+// 4 MB, though the API takes 5: the site runs on Vercel, which refuses a
+// request body over 4.5 MB before our apply route ever sees it.
+const MAX_RESUME_BYTES = 4 * 1024 * 1024;
 const RESUME_TYPES = [".pdf", ".doc", ".docx"];
 
 type Answer = string | string[];
@@ -83,7 +85,7 @@ export function JobApplyForm({ job }: { job: Pick<Job, "slug" | "title" | "quest
     if (!file) return;
     const ext = file.name.slice(file.name.lastIndexOf(".")).toLowerCase();
     if (!RESUME_TYPES.includes(ext)) return setError("Please upload your resume as a PDF or Word document.");
-    if (file.size > MAX_RESUME_BYTES) return setError("Your resume is too large. Please keep it under 5 MB.");
+    if (file.size > MAX_RESUME_BYTES) return setError("Your resume is too large. Please keep it under 4 MB.");
     setError(null);
     setResumeFile(file);
   };
@@ -150,7 +152,7 @@ export function JobApplyForm({ job }: { job: Pick<Job, "slug" | "title" | "quest
           <input type="file" accept=".pdf,.doc,.docx" className="hidden" onChange={(e) => pickResume(e.target.files?.[0])} />
           {resumeFile
             ? <p className="text-[13px] text-[var(--brand-blue)] font-medium">✓ {resumeFile.name}</p>
-            : <p className="text-[12.5px] text-[var(--text-muted)]"><span className="font-semibold text-[var(--brand-blue)]">Click to upload</span> or drag &amp; drop<br />PDF or Word, max 5 MB</p>
+            : <p className="text-[12.5px] text-[var(--text-muted)]"><span className="font-semibold text-[var(--brand-blue)]">Click to upload</span> or drag &amp; drop<br />PDF or Word, max 4 MB</p>
           }
         </label>
       </div>
