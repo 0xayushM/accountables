@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { LuMapPin, LuClock, LuGraduationCap, LuGlobe, LuArrowLeft } from "react-icons/lu";
+import { LuMapPin, LuClock, LuGraduationCap, LuGlobe, LuArrowLeft, LuCalendar } from "react-icons/lu";
 import { PageShell } from "../../components/PageShell";
 import { JobApplyForm } from "../../components/JobApplyForm";
 import { getJob } from "../../lib/careers";
+import { HiringNowTag, formatPostedDate } from "../../components/JobTags";
 
 // Jobs come from the dashboard: pages are built on first visit, then re-checked
 // against the API at most once a minute (so a closed job drops off within it).
@@ -41,6 +42,7 @@ export default async function JobDetail({
     { Icon: LuClock, label: job.employment_type },
     { Icon: LuGraduationCap, label: job.qualification },
     { Icon: LuGlobe, label: job.exposure },
+    { Icon: LuCalendar, label: formatPostedDate(job.published_at) ? `Posted ${formatPostedDate(job.published_at)}` : "" },
   ].filter((m) => m.label);
 
   return (
@@ -55,7 +57,10 @@ export default async function JobDetail({
           <Link href="/careers" className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--text-muted)] hover:text-[var(--brand-blue)] transition-colors mb-6">
             <LuArrowLeft size={15} /> Back to Careers
           </Link>
-          <span className="text-[10px] tracking-[0.2em] uppercase font-semibold text-[var(--brand-blue)] mb-3 block">Open Position</span>
+          <div className="flex flex-wrap items-center gap-3 mb-3">
+            <span className="text-[10px] tracking-[0.2em] uppercase font-semibold text-[var(--brand-blue)]">Open Position</span>
+            {job.hiring_now && <HiringNowTag />}
+          </div>
           <h1 className="display text-[32px] sm:text-[40px] md:text-[48px] font-semibold text-[var(--text-primary)] leading-[1.04]">
             {job.title}
           </h1>

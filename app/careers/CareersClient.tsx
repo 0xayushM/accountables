@@ -3,7 +3,7 @@
 import { useState } from "react";
 import {
   LuClipboardList, LuBriefcase, LuChartBar, LuTrendingUp,
-  LuAward, LuUsers, LuMapPin, LuClock, LuGraduationCap, LuGlobe, LuArrowRight,
+  LuAward, LuUsers, LuMapPin, LuClock, LuGraduationCap, LuGlobe, LuArrowRight, LuCalendar,
 } from "react-icons/lu";
 import type { IconType } from "react-icons";
 import Link from "next/link";
@@ -15,6 +15,7 @@ import { JobApplyForm } from "../components/JobApplyForm";
 import Image from "next/image";
 import { submitForm } from "../lib/submitForm";
 import type { Job } from "../lib/careers";
+import { HiringNowTag, formatPostedDate } from "../components/JobTags";
 
 // ─── Data ─────────────────────────────────────────────────────────────────────
 
@@ -109,6 +110,11 @@ const CAREER_PATH: { Icon: IconType; title: string; exp: string }[] = [
   { Icon: LuTrendingUp,    title: "Financial Reporting Senior", exp: "0–5 yrs" },
   { Icon: LuAward,         title: "Manager",                   exp: "5+ yrs" },
 ];
+
+const postedLabel = (iso: string | null) => {
+  const date = formatPostedDate(iso);
+  return date ? `Posted ${date}` : "";
+};
 
 // ─── Apply Modal ──────────────────────────────────────────────────────────────
 
@@ -260,6 +266,7 @@ export default function CareersClient({ openings }: { openings: Job[] }) {
                               <LuTrendingUp size={22} color="#fff" />
                             </div>
                             <div>
+                              {job.hiring_now && <HiringNowTag className="mb-2" />}
                               <h4 className="text-[18px] font-semibold text-[var(--text-primary)] leading-snug">{job.title}</h4>
                               <div className="flex flex-wrap gap-x-4 gap-y-1.5 mt-2.5">
                                 {[
@@ -267,6 +274,7 @@ export default function CareersClient({ openings }: { openings: Job[] }) {
                                   { Icon: LuClock, label: job.employment_type },
                                   { Icon: LuGraduationCap, label: job.qualification },
                                   { Icon: LuGlobe, label: job.exposure },
+                                  { Icon: LuCalendar, label: postedLabel(job.published_at) },
                                 ].filter((m) => m.label).map((m) => (
                                   <span key={m.label} className="flex items-center gap-1.5 text-[12.5px] text-[var(--text-secondary)]"><m.Icon size={13} className="text-[var(--brand-blue)]" />{m.label}</span>
                                 ))}
