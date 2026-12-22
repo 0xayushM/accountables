@@ -132,7 +132,7 @@ export function JobApplyForm({ job }: { job: Pick<Job, "slug" | "title" | "quest
         <Field label="Full Name" name="full_name" type="text" placeholder="Your full name" required />
         <Field label="Email Address" name="email" type="email" placeholder="you@example.com" required />
       </div>
-      <Field label="Phone Number" name="phone" type="tel" placeholder="+91 XXXXX XXXXX" />
+      <Field label="Phone Number" name="phone" type="tel" placeholder="+91 XXXXX XXXXX" required />
 
       {job.questions.map((q) => (
         <div key={q.id} className="flex flex-col gap-1.5">

@@ -36,6 +36,8 @@ export type Job = {
   qualification: string;
   exposure: string;
   summary: string;
+  /** Staff switch this on in the dashboard to show a "Hiring Now" tag. */
+  hiring_now?: boolean;
   responsibilities: string[];
   skills: string[];
   intro: string[];
