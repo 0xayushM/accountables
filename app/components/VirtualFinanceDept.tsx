@@ -282,13 +282,13 @@ export function VirtualFinanceDept() {
               >
                 {/* Illustration panel - 30% of card */}
                 <div
-                  className="relative flex-shrink-0 overflow-hidden"
-                  style={{ background: "linear-gradient(135deg, #f0f7ff 0%, #dbeafe 100%)", height: 110 }}
+                  className="relative flex-shrink-0 overflow-hidden aspect-[300/168] lg:aspect-auto lg:h-[110px] 2xl:h-[140px]"
+                  style={{ background: "linear-gradient(135deg, #f0f7ff 0%, #dbeafe 100%)" }}
                 >
                   <p.Scene />
                   <span
-                    className="absolute top-3 right-3.5 text-[10px] tracking-[0.18em] font-semibold"
-                    style={{ fontFamily: "var(--font-mono), ui-monospace, monospace", color: "var(--brand-blue)", opacity: 0.45 }}
+                    className="absolute top-2 right-2 rounded-md bg-white/90 px-1.5 py-0.5 text-[10px] tracking-[0.18em] font-semibold shadow-sm"
+                    style={{ fontFamily: "var(--font-mono), ui-monospace, monospace", color: "var(--brand-blue)" }}
                   >
                     {p.number}
                   </span>

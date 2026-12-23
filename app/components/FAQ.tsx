@@ -76,7 +76,7 @@ export function FAQ() {
                 </div>
                 <div
                   className={`overflow-hidden transition-[max-height,opacity] duration-400 ${
-                    isOpen ? "max-h-40 opacity-100" : "max-h-0 opacity-0"
+                    isOpen ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
                   }`}
                 >
                   <p className="text-[15px] md:text-[16px] leading-[1.6] text-[var(--text-secondary)] pr-12">

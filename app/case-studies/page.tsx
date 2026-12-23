@@ -50,7 +50,7 @@ export default function CustomersPage() {
               <Link
                 key={c.slug}
                 href={`/case-studies/${c.slug}`}
-                className="grid grid-cols-[44px_1.2fr_1fr_auto_28px] md:grid-cols-[60px_1.2fr_1fr_120px_28px] gap-4 md:gap-6 items-center px-6 md:px-8 py-5 md:py-6 border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-soft)] transition-colors group"
+                className="grid grid-cols-[minmax(0,1fr)_auto_20px] sm:grid-cols-[44px_minmax(0,1fr)_auto_28px] md:grid-cols-[60px_1.2fr_1fr_120px_28px] gap-4 md:gap-6 items-center px-6 md:px-8 py-5 md:py-6 border-b border-[var(--border)] last:border-b-0 hover:bg-[var(--surface-soft)] transition-colors group"
               >
                 <span className="mono text-[var(--text-muted)] hidden sm:block">
                   / 0{i + 1}
@@ -86,7 +86,7 @@ export default function CustomersPage() {
             {[0, 1].map((i) => (
               <div
                 key={i}
-                className="grid grid-cols-[44px_1.2fr_1fr_auto_28px] md:grid-cols-[60px_1.2fr_1fr_120px_28px] gap-4 md:gap-6 items-center px-6 md:px-8 py-5 border-b border-dashed border-[var(--border)] last:border-b-0 select-none pointer-events-none"
+                className="grid grid-cols-[minmax(0,1fr)_auto_20px] sm:grid-cols-[44px_minmax(0,1fr)_auto_28px] md:grid-cols-[60px_1.2fr_1fr_120px_28px] gap-4 md:gap-6 items-center px-6 md:px-8 py-5 border-b border-dashed border-[var(--border)] last:border-b-0 select-none pointer-events-none"
                 style={{ filter: 'blur(3px)', opacity: 0.35 }}
               >
                 <span className="mono text-[var(--text-muted)] hidden sm:block">/ 0{CASES.length + i + 1}</span>

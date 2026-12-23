@@ -196,7 +196,7 @@ export function Hero() {
           </div>
 
           {/* ── Right: dashboard mockup ── */}
-          <div className="rise rise-4 mt-6 lg:mt-0 relative w-full min-w-0 max-w-full lg:overflow-visible">
+          <div className="rise rise-4 mt-6 lg:mt-0 relative w-full min-w-0 max-w-full lg:max-w-[560px] lg:justify-self-center lg:overflow-visible">
             {/* Ambient glow */}
             <div
               className="absolute -inset-8 -z-10 rounded-[40px] blur-3xl opacity-40"
