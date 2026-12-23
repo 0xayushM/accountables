@@ -45,6 +45,18 @@
   --radius-xl: 32px;
 }
 
+/* Large screens: let the main page container (max-w-7xl, 1280px by default)
+   grow so content doesn't sit in a narrow column with huge empty margins. */
+@media (min-width: 1600px) {
+  :root { --container-7xl: 1440px; }
+}
+@media (min-width: 1920px) {
+  :root { --container-7xl: 1600px; }
+}
+@media (min-width: 2400px) {
+  :root { --container-7xl: 1840px; }
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

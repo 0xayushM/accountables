@@ -214,8 +214,8 @@ export default function CareersClient({ openings }: { openings: Job[] }) {
                     { num: "5",    label: "Career Tracks",     sub: "in Finance" },
                     { num: "↑",    label: "Rapidly Growing",   sub: "Team" },
                   ].map((s) => (
-                    <div key={s.label} className="card p-6 text-center">
-                      <p className="display text-[28px] font-semibold text-[var(--brand-blue)] leading-none mb-2">{s.num}</p>
+                    <div key={s.label} className="card p-4 sm:p-6 text-center min-w-0">
+                      <p className="display text-[20px] sm:text-[28px] font-semibold text-[var(--brand-blue)] leading-none mb-2 [overflow-wrap:anywhere]">{s.num}</p>
                       <p className="text-[12.5px] font-semibold text-[var(--text-primary)]">{s.label}</p>
                       <p className="text-[11px] text-[var(--text-muted)] mt-0.5">{s.sub}</p>
                     </div>
